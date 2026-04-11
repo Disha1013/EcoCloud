@@ -1,0 +1,247 @@
+2026-03-11 11:29:06,975 - ecocloud - INFO - ============================================================
+2026-03-11 11:29:06,976 - ecocloud - INFO - EcoCloud — Model Training Pipeline
+2026-03-11 11:29:06,976 - ecocloud - INFO - ============================================================
+2026-03-11 11:29:07,006 - ecocloud - INFO - Loaded 1000 rows from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\data\raw\energy_metrics.csv
+2026-03-11 11:29:07,012 - ecocloud - INFO - Feature matrix: (1000, 24)  |  carbon_kg  min=0.000005  max=1.7142  mean=0.0899
+2026-03-11 11:29:07,065 - ecocloud - INFO - Training: random_forest
+2026-03-11 11:29:07,781 - ecocloud - INFO -   RMSE=0.131641  MAE=0.052908  R²=0.6807
+2026-03-11 11:29:07,785 - ecocloud - INFO - Training: gradient_boost
+2026-03-11 11:29:08,974 - ecocloud - INFO -   RMSE=0.112249  MAE=0.043234  R²=0.7678
+2026-03-11 11:29:08,978 - ecocloud - INFO - Training: extra_trees
+2026-03-11 11:29:09,484 - ecocloud - INFO -   RMSE=0.134774  MAE=0.053761  R²=0.6653
+2026-03-11 11:29:09,487 - ecocloud - INFO - Training: mlp
+2026-03-11 11:29:10,436 - ecocloud - INFO -   RMSE=0.133900  MAE=0.049737  R²=0.6696
+2026-03-11 11:29:10,565 - ecocloud - INFO - 
+Best model: gradient_boost  (R²=0.7678)
+2026-03-11 11:29:10,584 - ecocloud - INFO - 
+Top 10 Important Features:
+2026-03-11 11:29:10,589 - ecocloud - INFO -   model_inference_calls               0.41934
+2026-03-11 11:29:10,590 - ecocloud - INFO -   lines_of_code                       0.15374
+2026-03-11 11:29:10,590 - ecocloud - INFO -   loop_iterations_estimated           0.10884
+2026-03-11 11:29:10,590 - ecocloud - INFO -   model_training_ops                  0.08628
+2026-03-11 11:29:10,591 - ecocloud - INFO -   llm_api_calls                       0.07479
+2026-03-11 11:29:10,593 - ecocloud - INFO -   cloud_resource_calls                0.05969
+2026-03-11 11:29:10,593 - ecocloud - INFO -   network_operations                  0.02414
+2026-03-11 11:29:10,594 - ecocloud - INFO -   large_data_ops                      0.01278
+2026-03-11 11:29:10,594 - ecocloud - INFO -   function_calls_count                0.00830
+2026-03-11 11:29:10,597 - ecocloud - INFO -   string_operations                   0.00798
+2026-03-11 11:29:10,598 - ecocloud - INFO - 
+============================================================
+2026-03-11 11:29:10,607 - ecocloud - INFO - ============================================================
+2026-03-11 11:52:29,764 - ecocloud - INFO - ============================================================
+2026-03-11 11:52:29,765 - ecocloud - INFO - EcoCloud — Model Evaluation
+2026-03-11 11:52:29,765 - ecocloud - INFO - ============================================================
+2026-03-11 11:52:29,868 - ecocloud - INFO - Loaded random_forest from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_random_forest.pkl
+2026-03-11 11:52:29,985 - ecocloud - INFO - random_forest         RMSE=0.131641  MAE=0.052908  R²=0.6807
+2026-03-11 11:52:30,022 - ecocloud - INFO - Loaded gradient_boost from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_gradient_boost.pkl
+2026-03-11 11:52:30,032 - ecocloud - INFO - gradient_boost        RMSE=0.112249  MAE=0.043234  R²=0.7678
+2026-03-11 11:52:30,178 - ecocloud - INFO - Loaded extra_trees from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_extra_trees.pkl
+2026-03-11 11:52:30,328 - ecocloud - INFO - extra_trees           RMSE=0.134774  MAE=0.053761  R²=0.6653
+2026-03-11 11:52:30,341 - ecocloud - INFO - Loaded mlp from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_mlp.pkl
+2026-03-11 11:52:30,351 - ecocloud - INFO - mlp                   RMSE=0.133900  MAE=0.049737  R²=0.6696
+2026-03-11 11:52:30,352 - ecocloud - INFO - 
+Best model: gradient_boost  R²=0.7678
+2026-03-11 11:52:30,352 - ecocloud - INFO - 
+Generating plots…
+2026-03-11 11:52:31,209 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\comparison_bar.png
+2026-03-11 11:52:31,662 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\actual_vs_predicted.png
+2026-03-11 11:52:32,437 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\residuals.png
+2026-03-11 11:52:32,919 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\feature_importance.png
+2026-03-11 11:52:39,784 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\extrapolation.png
+2026-03-11 11:53:04,111 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\learning_curve.png
+2026-03-11 11:53:04,111 - ecocloud - INFO - 
+============================================================
+2026-03-11 11:53:04,111 - ecocloud - INFO - Model                        RMSE        MAE       R²
+2026-03-11 11:53:04,162 - ecocloud - INFO - random_forest            0.131641   0.052908   0.6807
+2026-03-11 11:53:04,168 - ecocloud - INFO - extra_trees              0.134774   0.053761   0.6653
+2026-03-11 11:53:04,168 - ecocloud - INFO - mlp                      0.133900   0.049737   0.6696
+2026-03-11 11:53:04,169 - ecocloud - INFO - ============================================================
+2026-03-11 11:53:04,170 - ecocloud - INFO - 
+All plots saved to: C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation
+2026-03-11 11:57:29,712 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-11 11:57:29,745 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 11:57:29,759 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 12:09:50,289 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 12:09:50,473 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 12:14:10,768 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 12:14:10,781 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 15:55:56,614 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 15:55:56,617 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 16:03:20,719 - ecocloud - INFO - CodeAnalyzer initialized (ml, Default)
+2026-03-11 16:03:20,736 - ecocloud - INFO - ML model loaded from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_footprint_model.pkl
+2026-03-11 16:03:20,744 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 16:06:51,521 - ecocloud - INFO - CodeAnalyzer initialized (ml, Default)
+2026-03-11 16:06:51,540 - ecocloud - INFO - ML model loaded from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_footprint_model.pkl
+2026-03-11 16:06:51,545 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 16:28:46,721 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 16:30:14,696 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 16:30:56,251 - ecocloud - INFO - Sending 1026 chars of Python code to Claude for optimisation...
+2026-03-11 16:30:57,471 - ecocloud - ERROR - Claude API HTTP error 400: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CYwBGcGAVzeu1q61gC7RB'}
+2026-03-11 16:46:24,852 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 16:46:24,854 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 16:50:31,882 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-11 16:50:31,922 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 16:50:31,927 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 16:54:16,704 - ecocloud - INFO - Analysis done: 6 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 16:54:16,707 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 16:54:19,877 - ecocloud - INFO - Analysis done: 6 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 16:54:19,880 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 17:02:26,125 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 17:02:26,128 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 17:04:07,057 - ecocloud - INFO - CodeAnalyzer initialized (heuristic, Default)
+2026-03-11 17:04:07,060 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:07,061 - ecocloud - INFO - Analysis done: 7 LOC, 0.000146 kg CO2, severity=excellent
+2026-03-11 17:04:07,302 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:07,305 - ecocloud - INFO - Analysis done: 7 LOC, 0.000146 kg CO2, severity=excellent
+2026-03-11 17:04:07,596 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:07,798 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:07,991 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:08,127 - ecocloud - INFO - Analysis done: 8 LOC, 0.020088 kg CO2, severity=acceptable
+2026-03-11 17:04:08,258 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:08,432 - ecocloud - INFO - Analysis done: 7 LOC, 0.000146 kg CO2, severity=excellent
+2026-03-11 17:04:08,598 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:08,767 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:08,972 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:04:09,106 - ecocloud - INFO - Analysis done: 2 LOC, 2.2e-05 kg CO2, severity=excellent
+2026-03-11 17:22:15,675 - ecocloud - WARNING - GEMINI_API_KEY not set — returning original code without optimisation.
+2026-03-11 17:24:38,508 - ecocloud - INFO - Sending 1026 chars of Python code to Gemini for optimisation...
+2026-03-11 17:24:38,779 - ecocloud - ERROR - Gemini model not found: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-03-11 17:29:24,984 - ecocloud - INFO - Sending 1026 chars of Python code to Gemini for optimisation...
+2026-03-11 17:29:26,398 - ecocloud - ERROR - Gemini API quota exceeded.
+2026-03-11 17:48:59,490 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-11 17:49:01,504 - ecocloud - ERROR - Gemini API quota exceeded.
+2026-03-11 17:51:22,098 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-11 17:51:22,100 - ecocloud - ERROR - Unexpected error during Gemini optimisation: No API key was provided. Please pass a valid API key. Learn how to create an API key at https://ai.google.dev/gemini-api/docs/api-key.
+2026-03-11 17:54:11,779 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-11 17:54:13,317 - ecocloud - ERROR - Gemini API quota exceeded.
+2026-03-11 18:00:34,746 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-11 18:00:43,567 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:02:57,762 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 18:02:57,768 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 18:04:31,545 - ecocloud - INFO - Analysis done: 5 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 18:04:31,548 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 18:05:18,572 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 18:05:18,584 - ecocloud - WARNING - ANTHROPIC_API_KEY not set — returning original code without optimisation.
+2026-03-11 18:09:45,219 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-11 18:09:45,265 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 18:09:45,270 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-11 18:09:53,047 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:10:38,096 - ecocloud - INFO - Analysis done: 20 LOC, 0.0006 kg CO2, severity=good
+2026-03-11 18:10:38,103 - ecocloud - INFO - Sending 714 chars of Python code to Gemini for optimisation...
+2026-03-11 18:10:53,044 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:13:04,653 - ecocloud - INFO - Analysis done: 20 LOC, 0.0006 kg CO2, severity=good
+2026-03-11 18:13:04,656 - ecocloud - INFO - Sending 714 chars of Python code to Gemini for optimisation...
+2026-03-11 18:13:19,366 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:39:19,772 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-11 18:39:19,828 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-11 18:39:19,834 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-11 18:39:28,750 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:39:53,107 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 18:39:53,114 - ecocloud - INFO - Sending 1026 chars of Python code to Gemini for optimisation...
+2026-03-11 18:40:12,369 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:41:05,994 - ecocloud - INFO - Analysis done: 31 LOC, 0.0005 kg CO2, severity=good
+2026-03-11 18:41:06,004 - ecocloud - INFO - Sending 1097 chars of Python code to Gemini for optimisation...
+2026-03-11 18:41:19,333 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:43:48,562 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-11 18:43:48,569 - ecocloud - INFO - Sending 1026 chars of Python code to Gemini for optimisation...
+2026-03-11 18:44:06,652 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 18:47:00,669 - ecocloud - INFO - Analysis done: 33 LOC, 0.0005 kg CO2, severity=good
+2026-03-11 18:47:00,757 - ecocloud - INFO - Sending 1503 chars of Python code to Gemini for optimisation...
+2026-03-11 18:47:10,042 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-11 19:15:30,444 - ecocloud - INFO - ============================================================
+2026-03-11 19:15:30,658 - ecocloud - INFO - EcoCloud — Model Evaluation
+2026-03-11 19:15:30,824 - ecocloud - INFO - ============================================================
+2026-03-11 19:15:31,140 - ecocloud - INFO - Loaded random_forest from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_random_forest.pkl
+2026-03-11 19:15:32,301 - ecocloud - INFO - random_forest         RMSE=0.131641  MAE=0.052908  R²=0.6807
+2026-03-11 19:15:32,414 - ecocloud - INFO - Loaded gradient_boost from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_gradient_boost.pkl
+2026-03-11 19:15:32,489 - ecocloud - INFO - gradient_boost        RMSE=0.112249  MAE=0.043234  R²=0.7678
+2026-03-11 19:15:32,648 - ecocloud - INFO - Loaded extra_trees from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_extra_trees.pkl
+2026-03-11 19:15:33,265 - ecocloud - INFO - extra_trees           RMSE=0.134774  MAE=0.053761  R²=0.6653
+2026-03-11 19:15:33,334 - ecocloud - INFO - Loaded mlp from C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\carbon_mlp.pkl
+2026-03-11 19:15:33,478 - ecocloud - INFO - mlp                   RMSE=0.133900  MAE=0.049737  R²=0.6696
+2026-03-11 19:15:33,515 - ecocloud - INFO - 
+Best model: gradient_boost  R²=0.7678
+2026-03-11 19:15:33,582 - ecocloud - INFO - 
+Generating plots…
+2026-03-11 19:15:36,012 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\comparison_bar.png
+2026-03-11 19:15:37,462 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\actual_vs_predicted.png
+2026-03-11 19:15:39,760 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\residuals.png
+2026-03-11 19:15:40,553 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\feature_importance.png
+2026-03-11 19:15:49,090 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\extrapolation.png
+2026-03-11 19:16:03,158 - ecocloud - INFO - Saved C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation\learning_curve.png
+2026-03-11 19:16:03,159 - ecocloud - INFO - 
+============================================================
+2026-03-11 19:16:03,159 - ecocloud - INFO - Model                        RMSE        MAE       R²
+2026-03-11 19:16:03,165 - ecocloud - INFO - random_forest            0.131641   0.052908   0.6807
+2026-03-11 19:16:03,171 - ecocloud - INFO - extra_trees              0.134774   0.053761   0.6653
+2026-03-11 19:16:03,173 - ecocloud - INFO - mlp                      0.133900   0.049737   0.6696
+2026-03-11 19:16:03,174 - ecocloud - INFO - ============================================================
+2026-03-11 19:16:03,174 - ecocloud - INFO - 
+All plots saved to: C:\Users\Disha Hegde\Desktop\EcoCloud-clean\trained_models\evaluation
+2026-03-13 23:50:49,609 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-13 23:53:17,471 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-13 23:53:17,558 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-13 23:53:17,561 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-13 23:53:25,182 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-13 23:54:35,504 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-13 23:54:35,519 - ecocloud - INFO - Sending 1027 chars of Python code to Gemini for optimisation...
+2026-03-13 23:54:59,583 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 00:05:24,682 - ecocloud - INFO - Analysis done: 5 LOC, 0.0001 kg CO2, severity=excellent
+2026-03-14 00:05:24,688 - ecocloud - INFO - Sending 119 chars of Python code to Gemini for optimisation...
+2026-03-14 00:05:30,663 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 00:08:44,449 - ecocloud - INFO - Analysis done: 1 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 00:08:44,451 - ecocloud - INFO - Sending 11 chars of Python code to Gemini for optimisation...
+2026-03-14 00:08:45,434 - ecocloud - INFO - Analysis done: 1 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 00:08:45,449 - ecocloud - INFO - Sending 11 chars of Python code to Gemini for optimisation...
+2026-03-14 00:08:52,364 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 00:08:54,739 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 01:36:43,855 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 01:36:43,857 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-14 01:36:51,873 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 01:49:29,538 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 01:49:29,543 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-14 01:49:37,395 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 02:02:29,188 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-14 02:04:47,551 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-14 02:04:47,579 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 02:04:47,583 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-14 02:04:54,330 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 02:20:57,758 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-14 02:20:57,765 - ecocloud - INFO - Sending 1073 chars of Python code to Gemini for optimisation...
+2026-03-14 02:21:15,859 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 02:34:42,946 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-14 02:34:42,950 - ecocloud - INFO - Sending 1073 chars of Python code to Gemini for optimisation...
+2026-03-14 02:34:58,493 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 02:36:08,147 - ecocloud - INFO - Analysis done: 121 LOC, 0.0027 kg CO2, severity=good
+2026-03-14 02:36:08,162 - ecocloud - INFO - Sending 5160 chars of Python code to Gemini for optimisation...
+2026-03-14 02:36:46,723 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 02:37:28,338 - ecocloud - INFO - Analysis done: 131 LOC, 0.0027 kg CO2, severity=good
+2026-03-14 02:37:28,367 - ecocloud - INFO - Sending 6252 chars of Python code to Gemini for optimisation...
+2026-03-14 02:38:01,931 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 02:45:51,956 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-14 02:46:19,595 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-14 02:46:19,598 - ecocloud - INFO - Analysis done: 4 LOC, 0.00014 kg CO2, severity=excellent
+2026-03-14 02:46:19,601 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-14 02:46:31,289 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 07:46:56,977 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-14 07:47:51,089 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-14 07:47:51,144 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-14 07:47:51,165 - ecocloud - INFO - Sending 1073 chars of Python code to Gemini for optimisation...
+2026-03-14 07:48:10,620 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 07:50:27,025 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 07:50:27,030 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-14 07:50:35,834 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 07:51:03,408 - ecocloud - INFO - Analysis done: 4 LOC, 0.0 kg CO2, severity=excellent
+2026-03-14 07:51:03,410 - ecocloud - INFO - Sending 97 chars of Python code to Gemini for optimisation...
+2026-03-14 07:51:09,177 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 10:22:26,355 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-14 11:00:15,919 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-14 11:00:48,665 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-14 11:00:48,696 - ecocloud - INFO - Analysis done: 35 LOC, 0.0007 kg CO2, severity=good
+2026-03-14 11:00:48,704 - ecocloud - INFO - Sending 1073 chars of Python code to Gemini for optimisation...
+2026-03-14 11:01:34,140 - ecocloud - INFO - Gemini optimisation successful.
+2026-03-14 11:30:23,872 - ecocloud - INFO - Starting EcoCloud UI at http://localhost:8501
+2026-03-14 11:32:08,395 - ecocloud - INFO - CodeAnalyzer initialized (ml, IN)
+2026-03-14 11:32:08,437 - ecocloud - INFO - Analysis done: 12 LOC, 0.0003 kg CO2, severity=excellent
+2026-03-14 11:32:08,443 - ecocloud - INFO - Sending 467 chars of Python code to Gemini for optimisation...
+2026-03-14 11:32:14,351 - ecocloud - INFO - Gemini optimisation successful.

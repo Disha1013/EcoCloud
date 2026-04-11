@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EcoCloud Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .metric {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .metric-label {
+            font-weight: bold;
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        .metric-value {
+            font-size: 2em;
+            color: #667eea;
+            margin-top: 5px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .severity-excellent { color: #27ae60; }
+        .severity-good { color: #2ecc71; }
+        .severity-acceptable { color: #f39c12; }
+        .severity-poor { color: #e74c3c; }
+        .severity-critical { color: #c0392b; }
+        .suggestion {
+            background: #fff9e6;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .suggestion-title {
+            font-weight: bold;
+            color: #f39c12;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .footer {
+            background: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        @media (max-width: 768px) {
+            .container { margin: 10px; }
+            .content { padding: 20px; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 EcoCloud Report</h1>
+            <p>Carbon Footprint Analysis for Sustainable Code</p>
+        </div>
+        
+        <div class="content">
+            <!-- Executive Summary -->
+            <div class="section">
+                <h2 class="section-title">Executive Summary</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-label">Carbon Footprint</div>
+                        <div class="metric-value">0.0007 kg CO2</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Energy Consumption</div>
+                        <div class="metric-value">0.0018 kWh</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Severity Level</div>
+                        <div class="metric-value severity-good">GOOD</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Efficiency Score</div>
+                        <div class="metric-value">66.0/100</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Code Metrics -->
+            <div class="section">
+                <h2 class="section-title">Code Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-label">Lines of Code</div>
+                        <div class="metric-value">35</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Cyclomatic Complexity</div>
+                        <div class="metric-value">7</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Nested Loops</div>
+                        <div class="metric-value">2</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Function Calls</div>
+                        <div class="metric-value">19</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Environmental Impact -->
+            <div class="section">
+                <h2 class="section-title">Environmental Impact</h2>
+                <table>
+                    <tr>
+                        <th>Impact Measure</th>
+                        <th>Value</th>
+                        <th>Interpretation</th>
+                    </tr>
+                    <tr>
+                        <td>CO2 Emissions</td>
+                        <td>0.0007 kg</td>
+                        <td>Equivalent to 0.0 miles of car driving</td>
+                    </tr>
+                    <tr>
+                        <td>Tree Equivalent</td>
+                        <td>0.0 trees/year</td>
+                        <td>Trees needed to offset emissions annually</td>
+                    </tr>
+                    <tr>
+                        <td>Water Usage</td>
+                        <td>0.0 liters</td>
+                        <td>Water consumed in power generation</td>
+                    </tr>
+                    <tr>
+                        <td>E-waste</td>
+                        <td>0.0 grams</td>
+                        <td>Electronic waste from hardware degradation</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Detected Patterns -->
+            <div class="section">
+                <h2 class="section-title">Detected Code Patterns</h2>
+                
+                    <table>
+                        <tr>
+                            <th>Pattern</th>
+                            <th>Description</th>
+                            <th>Impact Multiplier</th>
+                        </tr>
+                        
+                        <tr>
+                            <td><strong>nested_loops</strong></td>
+                            <td>Nested loops increase computational work quadratically.</td>
+                            <td>3.0x</td>
+                        </tr>
+                        
+                    </table>
+                
+            </div>
+            
+            <!-- Optimization Recommendations -->
+            <div class="section">
+                <h2 class="section-title">Optimization Recommendations</h2>
+                
+                    
+                    <div class="suggestion">
+                        <div class="suggestion-title">
+                            nested_loops: algorithm_improvement
+                        </div>
+                        <p><strong>Issue:</strong> Nested loops increase computational work quadratically.</p>
+                        <p><strong>Solution:</strong> Replace O(n²) with O(n log n) algorithms.</p>
+                        <p><strong>Potential Reduction:</strong> 50%</p>
+                        <p><strong>Effort:</strong> High</p>
+                    </div>
+                    
+                    <div class="suggestion">
+                        <div class="suggestion-title">
+                            nested_loops: vectorization
+                        </div>
+                        <p><strong>Issue:</strong> Nested loops increase computational work quadratically.</p>
+                        <p><strong>Solution:</strong> Use NumPy/pandas for bulk array operations.</p>
+                        <p><strong>Potential Reduction:</strong> 40%</p>
+                        <p><strong>Effort:</strong> Medium</p>
+                    </div>
+                    
+                
+            </div>
+            
+            <!-- Report Metadata -->
+            <div class="footer">
+                <p>Report generated on 2026-03-11T16:03:20.744415</p>
+                <p>Analysis Language: python | Hash: 29a0d49137c4c5c286bc56722b4f0512</p>
+                <p>EcoCloud v1.0 | Sustainable Computing Initiative</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

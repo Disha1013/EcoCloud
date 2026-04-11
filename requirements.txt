@@ -1,0 +1,31 @@
+# ── Primary UI ────────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+
+# ── ML / data ─────────────────────────────────────────────────────────────────
+numpy>=1.24.3
+pandas>=2.0.3
+scikit-learn>=1.3.0
+
+# ── HTTP (Google optimizer) ───────────────────────────────────────────────────
+requests>=2.31.0
+
+# ── Plotting (evaluation scripts only) ───────────────────────────────────────
+matplotlib>=3.7.2
+seaborn>=0.12.2
+
+# ── Templating (report generator) ────────────────────────────────────────────
+jinja2>=3.1.2
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+python-dateutil>=2.8.2
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# ── Optional heavy deps (install separately if environment supports them) ─────
+# xgboost>=1.7.6
+# lightgbm>=4.0.0
+# tensorflow>=2.13.0
+# torch>=2.0.1
